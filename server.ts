@@ -5,7 +5,7 @@ import { openAPISpecs } from 'hono-openapi'
 import type { AppLoadContext, RequestHandler } from 'react-router'
 import { createRequestHandler } from 'react-router'
 import { reactRouter } from 'remix-hono/handler'
-import apiRoutes from './api'
+import apiRoutes from './app/api'
 
 const app = new Hono<{
   Bindings: {
