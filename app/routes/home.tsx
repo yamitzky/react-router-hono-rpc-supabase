@@ -1,6 +1,6 @@
 import { hc } from 'hono/client'
 import { useCallback, useState } from 'react'
-import type { AppType } from '../../api'
+import type { AppType } from '../api'
 import type { Route } from './+types/home'
 
 export function meta({}: Route.MetaArgs) {
