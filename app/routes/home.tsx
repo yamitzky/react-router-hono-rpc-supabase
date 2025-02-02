@@ -43,9 +43,13 @@ export default function Home() {
           </li>
         ) : (
           <li>
-            You are not signed in.
-            <Link to="/login" className="text-blue-500 hover:underline">
+            You are not signed in.{' '}
+            <Link to="/signin" className="text-blue-500 hover:underline">
               Sign in
+            </Link>{' '}
+            or{' '}
+            <Link to="/signup" className="text-blue-500 hover:underline">
+              Sign up
             </Link>
           </li>
         )}
