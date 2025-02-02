@@ -30,7 +30,15 @@ export const links: Route.LinksFunction = () => [
   { rel: 'stylesheet', href: stylesheet },
 ]
 
-export function Layout({ children }: { children: React.ReactNode }) {
+export function Layout() {
+  const { env } = useLoaderData<typeof loader>()
+  const [supabase] = useState(() => {
+    if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) {
+      throw new Error('Missing environment variables')
+    }
+    return createBrowserClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY)
+  })
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -41,7 +49,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <HeroUIProvider>
-          {children}
+          <Outlet context={{ supabase } satisfies ContextType} />
           <ScrollRestoration />
           <Scripts />
         </HeroUIProvider>

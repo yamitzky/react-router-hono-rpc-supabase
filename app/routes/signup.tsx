@@ -26,7 +26,7 @@ type FormState =
 
 const OTP_DIGITS = 6
 
-export default function Login() {
+export default function Signin() {
   const supabase = useSupabase()
   const [formState, setFormState] = useState<FormState>({ type: 'initial' })
   const [loading, setLoading] = useState(false)
@@ -78,7 +78,7 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold">Sign in with Email</h2>
+          <h2 className="mt-6 text-center text-3xl font-extrabold">Sign up</h2>
         </div>
         {formState.type === 'initial' ? (
           <Form onSubmit={onSubmitEmail} validationBehavior="native" className="space-y-4">

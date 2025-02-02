@@ -18,7 +18,7 @@ export async function loader({ context }: Route.LoaderArgs) {
   }
   if (!result || result.error) {
     if (result.error.status === 401) {
-      return redirect('/login')
+      return redirect('/signin')
     }
     throw new Response(result.error.message, { status: result.error.status })
   }
