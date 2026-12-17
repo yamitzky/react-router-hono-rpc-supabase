@@ -1,0 +1,14 @@
+<general-rules>
+- ソースコード内のHTMLやコメントは英語で書いてください。
+- テストを実行するときは pnpm test run
+- コメント
+</general-rules>
+
+<technology-stack>
+- react-router v7 (旧 Remix)
+- HeroUI (旧 NextUI)
+- pnpm
+- TypeScript
+
+旧と書いてあるものは、パッケージ名が変更されているということです。例えば、@nextui/buttonの代わりに、@heroui/buttonを使ってください。
+</technology-stack>
